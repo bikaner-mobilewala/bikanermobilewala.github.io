@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bikaner MOBILEWALA - Premium Apple Experience</title>
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styling */
+        :root {
+            --bg-color: #050505;
+            --text-light: #f5f5f7;
+            --text-muted: #a1a1a6;
+            --card-bg: rgba(29, 29, 31, 0.6);
+            --accent-gold: #e5c158;
+            --accent-blue: #2997ff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-light); overflow-x: hidden; }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            position: fixed; top: 0; width: 100%; display: flex; justify-content: center;
+            padding: 15px 20px; z-index: 1000; border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        nav img { height: 35px; object-fit: contain; filter: drop-shadow(0px 0px 10px rgba(255,255,255,0.2)); cursor: pointer; }
+
+        /* --- HOME PAGE STYLES --- */
+        .hero { text-align: center; padding: 160px 20px 80px; background: radial-gradient(circle at center, #1a1a24 0%, #050505 70%); }
+        .hero h1 { font-size: 4rem; font-weight: 800; background: linear-gradient(90deg, #fff, #a1a1a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .hero p { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic; color: var(--accent-gold); margin-bottom: 40px; }
+
+        .products-section { max-width: 1200px; margin: 0 auto; padding: 40px 20px; min-height: 50vh; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+
+        .product-link { text-decoration: none; color: inherit; display: block; }
+        .product-card {
+            background: var(--card-bg); border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px; padding: 40px 20px; text-align: center;
+            transition: all 0.4s ease; backdrop-filter: blur(10px);
+        }
+        .product-card:hover { transform: translateY(-10px); border-color: rgba(255, 255, 255, 0.2); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5); }
+        .product-card img { width: 100%; max-width: 220px; height: auto; margin: 0 auto 20px; display: block; transition: transform 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+        .product-card h3 { font-size: 1.6rem; font-weight: 600; margin-bottom: 5px; }
+        .product-card p { color: var(--text-muted); font-size: 1rem; }
+
+        /* --- PRODUCT DETAIL PAGE STYLES --- */
+        #product-page { display: none; padding: 120px 20px 60px; max-width: 1200px; margin: 0 auto; min-height: 80vh; animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .back-btn {
+            display: inline-block; margin-bottom: 40px; padding: 10px 20px;
+            background: transparent; color: var(--accent-gold); border: 1px solid var(--accent-gold);
+            border-radius: 20px; cursor: pointer; font-size: 1rem; text-decoration: none; transition: all 0.3s;
+        }
+        .back-btn:hover { background: var(--accent-gold); color: #000; }
+
+        .detail-container { display: flex; flex-wrap: wrap; gap: 50px; align-items: center; }
+        .detail-image { flex: 1; min-width: 300px; text-align: center; }
+        .detail-image img { width: 100%; max-width: 450px; border-radius: 30px; box-shadow: 0 20px 50px rgba(0,0,0,0.8); }
+        
+        .detail-info { flex: 1; min-width: 300px; }
+        .detail-info h2 { font-size: 3.5rem; margin-bottom: 10px; background: linear-gradient(90deg, #fff, #a1a1a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.1; }
+        .detail-info h4 { color: var(--accent-gold); font-size: 1.4rem; margin-bottom: 20px; font-family: 'Playfair Display', serif; font-style: italic; }
+        .detail-info p.desc { color: var(--text-muted); font-size: 1.1rem; line-height: 1.8; margin-bottom: 30px; }
+
+        .specs-list { list-style: none; margin-bottom: 40px; }
+        .specs-list li { font-size: 1.1rem; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; }
+        .specs-list li::before { content: "✦"; color: var(--accent-gold); margin-right: 15px; font-size: 1.2rem; }
+
+        .dm-btn-large {
+            display: inline-block; padding: 15px 40px; background-color: var(--text-light);
+            color: var(--bg-color); text-decoration: none; border-radius: 30px; font-weight: 600;
+            font-size: 1.2rem; transition: all 0.3s; box-shadow: 0 0 20px rgba(255,255,255,0.2);
+        }
+        .dm-btn-large:hover { background-color: var(--accent-blue); color: #fff; box-shadow: 0 0 30px rgba(41, 151, 255, 0.5); }
+
+        /* Footer */
+        footer { background-color: #050505; padding: 40px 20px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 40px; }
+        .contact-links a { color: var(--accent-gold); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
+            .detail-info h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Logo (Clicking it goes back to Home) -->
+    <nav>
+        <a href="#home"><img src="https://i.ibb.co/1Y74N9p9/file-000000003fb0720893467d9180ab50aa.png" alt="Bikaner MOBILEWALA"></a>
+    </nav>
+
+    <!-- ================= HOME PAGE CONTENT ================= -->
+    <div id="home-page">
+        <section class="hero">
+            <h1>Bikaner MOBILEWALA</h1>
+            <p>Certified Authentic. Premium Apple Experience.</p>
+        </section>
+
+        <section class="products-section">
+            <div class="grid">
+                <!-- Links use #hash to change the page automatically -->
+                <a href="#iphone17promax" class="product-link">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1603898037225-cb7462c1626a?q=80&w=400&auto=format&fit=crop" alt="iPhone 17 Pro Max">
+                        <h3>iPhone 17 Pro Max</h3>
+                        <p>1TB / 256GB</p>
+                    </div>
+                </a>
+
+                <a href="#iphone16pro" class="product-link">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1694220790861-c30c33a9cfa2?q=80&w=400&auto=format&fit=crop" alt="iPhone 16 Pro">
+                        <h3>iPhone 16 Pro</h3>
+                        <p>256GB Black / 128GB</p>
+                    </div>
+                </a>
+
+                <a href="#iphone16promax" class="product-link">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1678652197831-2d180705cd2c?q=80&w=400&auto=format&fit=crop" alt="iPhone 16 Pro Max">
+                        <h3>iPhone 16 Pro Max</h3>
+                        <p>256GB</p>
+                    </div>
+                </a>
+
+                <a href="#iphone16desert" class="product-link">
+                    <div class="product-card">
+                        <img src="https://images.unsplash.com/photo-1695048064975-4c0792150937?q=80&w=400&auto=format&fit=crop" alt="iPhone 16 Pro Desert">
+                        <h3>iPhone 16 Pro Desert</h3>
+                        <p>256GB</p>
+                    </div>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= DYNAMIC PRODUCT PAGE ================= -->
+    <div id="product-page">
+        <a href="#home" class="back-btn">← Back to Collection</a>
+        
+        <div class="detail-container">
+            <div class="detail-image">
+                <img id="p-img" src="" alt="Product">
+            </div>
+            <div class="detail-info">
+                <h2 id="p-title">Product Title</h2>
+                <h4 id="p-subtitle">Subtitle</h4>
+                <p class="desc" id="p-desc">Description</p>
+                
+                <ul class="specs-list" id="p-specs">
+                    <!-- JavaScript will insert specs here -->
+                </ul>
+
+                <a href="#" id="p-whatsapp" class="dm-btn-large" target="_blank">DM For Best Price</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p style="color: var(--text-light); font-size: 1.2rem; font-weight: 600;">Bikaner MOBILEWALA</p>
+        <p style="color: var(--text-muted); margin: 10px 0;">Surat, Gujarat, India | 24×7 Open</p>
+        <p class="contact-links">
+            <a href="tel:+919925231505">+91 99252 31505</a> &nbsp;|&nbsp; 
+            <a href="tel:+917016293848">+91 70162 93848</a>
+        </p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT LOGIC ================= -->
+    <script>
+        // Database of your products
+        const productsDB = {
+            'iphone17promax': {
+                title: 'iPhone 17 Pro Max',
+                subtitle: 'Available in 1TB & 256GB',
+                desc: 'Experience the pinnacle of Apple engineering. Forged in aerospace-grade titanium, featuring the revolutionary A-series Pro chip for mind-bending performance and a pro camera system that turns every shot into a masterpiece.',
+                img: 'https://images.unsplash.com/photo-1603898037225-cb7462c1626a?q=80&w=800&auto=format&fit=crop',
+                specs: ['Aerospace-grade Titanium design', 'Most advanced Pro Camera system', 'Industry-leading battery life', 'Super Retina XDR Display'],
+                msg: 'Hello, I want to know the best price for iPhone 17 Pro Max.'
+            },
+            'iphone16pro': {
+                title: 'iPhone 16 Pro',
+                subtitle: 'Available in 256GB Black & 128GB',
+                desc: 'Incredible strength meets unbelievable lightness. The iPhone 16 Pro delivers blazing-fast speeds, all-day battery life, and cinematic video recording in the palm of your hand.',
+                img: 'https://images.unsplash.com/photo-1694220790861-c30c33a9cfa2?q=80&w=800&auto=format&fit=crop',
+                specs: ['Stunning Black Titanium finish', 'A18 Pro Chip performance', 'Advanced low-light photography', 'USB-C for faster transfers'],
+                msg: 'Hello, I want to know the best price for iPhone 16 Pro Black.'
+            },
+            'iphone16promax': {
+                title: 'iPhone 16 Pro Max',
+                subtitle: 'Available in 256GB',
+                desc: 'Go bigger and bolder. The ultimate maxed-out experience with the largest display ever on an iPhone, delivering extreme battery life and breathtaking graphics for gaming and media.',
+                img: 'https://images.unsplash.com/photo-1678652197831-2d180705cd2c?q=80&w=800&auto=format&fit=crop',
+                specs: ['Massive 6.7" Super Retina display', 'Incredible Pro zoom lens', 'Action button for quick shortcuts', 'Crash Detection & SOS'],
+                msg: 'Hello, I want to know the best price for iPhone 16 Pro Max 256GB.'
+            },
+            'iphone16desert': {
+                title: 'iPhone 16 Pro Desert',
+                subtitle: 'Exclusive 256GB Edition',
+                desc: 'Stand out from the crowd with the highly sought-after Desert Titanium finish. Uncompromised performance wrapped in the most elegant colorway of the year.',
+                img: 'https://images.unsplash.com/photo-1695048064975-4c0792150937?q=80&w=800&auto=format&fit=crop',
+                specs: ['Exclusive Desert Titanium finish', 'ProMotion 120Hz display technology', 'Studio-quality microphone array', 'Next-gen portrait mode'],
+                msg: 'Hello, I want to know the best price for iPhone 16 Pro Desert 256GB.'
+            }
+        };
+
+        // Routing Logic: Checks the URL link and shows the correct page
+        function router() {
+            // Get the word after the '#' in the URL (e.g., iphone17promax)
+            let hash = window.location.hash.substring(1);
+            
+            const homePage = document.getElementById('home-page');
+            const productPage = document.getElementById('product-page');
+
+            if (hash && productsDB[hash]) {
+                // If it matches a product, show the product page
+                const product = productsDB[hash];
+                
+                document.getElementById('p-title').innerText = product.title;
+                document.getElementById('p-subtitle').innerText = product.subtitle;
+                document.getElementById('p-desc').innerText = product.desc;
+                document.getElementById('p-img').src = product.img;
+                
+                // Format WhatsApp Link properly
+                const waUrl = "https://wa.me/919925231505?text=" + encodeURIComponent(product.msg);
+                document.getElementById('p-whatsapp').href = waUrl;
+
+                // Load Specs
+                const specsUl = document.getElementById('p-specs');
+                specsUl.innerHTML = '';
+                product.specs.forEach(spec => {
+                    const li = document.createElement('li');
+                    li.innerText = spec;
+                    specsUl.appendChild(li);
+                });
+
+                homePage.style.display = 'none';
+                productPage.style.display = 'block';
+                window.scrollTo(0, 0);
+
+            } else {
+                // If no hash or invalid hash, show the Home page
+                homePage.style.display = 'block';
+                productPage.style.display = 'none';
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // Run the router when the page loads, or when the user clicks a link
+        window.addEventListener('hashchange', router);
+        window.addEventListener('load', router);
+    </script>
+</body>
+</html>
